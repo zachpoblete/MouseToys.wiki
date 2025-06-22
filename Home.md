@@ -1,1 +1,1 @@
-Welcome to the MouseToys wiki! Pages are on the right.
+Welcome to the MouseToys wiki! The wiki pages are on the right.
