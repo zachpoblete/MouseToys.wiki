@@ -96,6 +96,6 @@ LButton & RButton Up:: ToolTip("X2+L+R")
 #HotIf
 ```
 
-And this is why the hotkeys are made the way they are.
+This is generalizable to XButton1 and other buttons, and this is why the hotkeys are made the way they are.
 
 As for why some hotkeys use Debounce(). See ____
