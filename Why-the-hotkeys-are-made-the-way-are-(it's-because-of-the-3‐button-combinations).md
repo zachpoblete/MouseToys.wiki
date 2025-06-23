@@ -1,3 +1,5 @@
+## Introduction
+
 You can make 3-button combinations in AHK, but unexpected problems appear when you do so.
 
 It's best to read [this section of the AHK docs](https://www.autohotkey.com/docs/v2/Hotkeys.htm#combo) in full first for good context. According to the docs, "Combinations of three or more keys are not supported. Combinations which your keyboard hardware supports can usually be detected by using #HotIf and GetKeyState, but the results may be inconsistent."
@@ -10,6 +12,8 @@ Legend:
 Let's say we want to set some custom combinations: X2+L, X2+R, and X2+L+R. (X2+L+R is a 3-button combination.)
 
 Note that LButton is a custom prefix key because of X2+L+R. Due to this, AHK makes X2+L fire when you release L. Let's just make every hotkey fire when you release its suffix key for consistency.
+
+## Trying different methods of creating the hotkeys
 
 Okay, let's code it:
 
@@ -47,7 +51,7 @@ But in our first code, X2+R was technically already under a #HotIf condition wit
 
 Remember what the docs say: "Combinations which your keyboard hardware supports can usually be detected by using #HotIf and GetKeyState, but the results may be inconsistent." [Lexikos himself said](https://www.autohotkey.com/boards/viewtopic.php?p=559371#p559371), "[T]here are no documented guarantees about the precedence of custom combinations when more than one combination could apply."
 
----
+## Putting everything under #HotIf
 
 Let's try something different. Let's try putting everything under `#HotIf GetKeyState("XButton2", "P")`:
 
@@ -98,6 +102,8 @@ LButton & RButton Up:: ToolTip("X2+L+R")
 
 This is generalizable to XButton1 and other buttons, and this is why the hotkeys are made the way they are.
 
+## Why the A_PriorKey check is not its own function
+
 I used to include this part in a now-deleted function called IsThisMouseHotkeyCorrect().
 
 ```AHK
@@ -107,5 +113,7 @@ I used to include this part in a now-deleted function called IsThisMouseHotkeyCo
 ```
 
 I created this function so that the mouse hotkeys could be one-liners. But the problem is that not all mouse hotkeys could be one-liners and I was trying to generalize the code above so that it wouldn't run for hotkeys that didn't need it (like X2+R in our example). I've realized there are so many unique things to fix about mouse hotkeys that it's frequently better to just not abstract out functions because not abstracting in many cases is easier to maintain and read.
+
+## Why some hotkeys use Debounce()
 
 As for why some hotkeys use Debounce(). See ____
