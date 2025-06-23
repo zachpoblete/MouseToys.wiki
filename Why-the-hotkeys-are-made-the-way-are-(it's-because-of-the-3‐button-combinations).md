@@ -9,7 +9,7 @@ Legend:
 
 Let's say we want to set some custom combinations: X2+L, X2+R, and X2+L+R. (X2+L+R is a 3-button combination.)
 
-Note that L is a custom prefix key because of X2+L+R. Due to this, AHK makes X2+L fire when you release L. Let's just make every hotkey fire when you release its suffix key for consistency.
+Note that LButton is a custom prefix key because of X2+L+R. Due to this, AHK makes X2+L fire when you release L. Let's just make every hotkey fire when you release its suffix key for consistency.
 
 Okay, let's code it:
 
@@ -72,7 +72,13 @@ This method comes with the caveat that you can activate X2+R in a weird way:
 
 (This is also the case X2+L.) But I'm fine with this since I don't have hotkeys like R+X2 anyway.
 
-As I mentioned, after activating X2+L+R, X2+L gets activated when L is released. We can fix this:
+As I mentioned, after activating X2+L+R, X2+L gets activated when LButton is released. This is fixable.
+
+We know that when X2+L is intentionally activated, LButton has just been pressed and released, so the prior key (A_PriorKey) should be LButton. If you think A_PriorKey should be X2, [the docs say](https://www.autohotkey.com/docs/v2/Variables.htm#PriorKey) that A_PriorKey is "[t]he name of the last key which was pressed prior to the most recent key-press or **key-release**" So, since LButton has just been released, A_PriorKey has been updated to the press of LButton.
+
+We also know that when X2+L+R is intentionally activated, RButton has just been pressed and released, so A_PriorKey should be RButton.
+
+In the X2+L hotkey, we can check if the prior key was LButton. If it is, X2+L was meant to be activated. If it isn't, X2+L wasn't meant to be activated.
 
 ```AHK
 #HotIf GetKeyState("XButton2", "P")
