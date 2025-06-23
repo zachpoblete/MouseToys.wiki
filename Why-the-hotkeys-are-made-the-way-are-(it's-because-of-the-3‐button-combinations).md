@@ -98,4 +98,14 @@ LButton & RButton Up:: ToolTip("X2+L+R")
 
 This is generalizable to XButton1 and other buttons, and this is why the hotkeys are made the way they are.
 
+I used to include this part in a now-deleted function called IsThisMouseHotkeyCorrect().
+
+```AHK
+    if A_PriorKey != "LButton" {
+        return
+    }
+```
+
+I created this function so that the mouse hotkeys could be one-liners. But the problem is that not all mouse hotkeys could be one-liners and I was trying to generalize the code above so that it wouldn't run for hotkeys that didn't need it (like X2+R in our example). I've realized there are so many unique things to fix about mouse hotkeys that it's frequently better to just not abstract out functions because not abstracting in many cases is easier to maintain and read.
+
 As for why some hotkeys use Debounce(). See ____
