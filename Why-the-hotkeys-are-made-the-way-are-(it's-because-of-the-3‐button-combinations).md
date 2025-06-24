@@ -116,4 +116,4 @@ I created this function so that the mouse hotkeys could be one-liners. But the p
 
 ## Why some hotkeys use Debounce()
 
-As for why some hotkeys use Debounce(). See ____
+Hotkeys that have RButton as their suffix key use Debounce() because my RButton sometimes registers multiple clicks when I only clicked once. I've set DebounceIsOn to off in the public repo, but I have it on in my local repo.
