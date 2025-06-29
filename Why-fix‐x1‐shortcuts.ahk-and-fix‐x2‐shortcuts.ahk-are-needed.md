@@ -45,6 +45,8 @@ To disable the native function of MButton, we add `MButton:: return`:
 #HotIf
 ```
 
+Note that the MButton hotkey fires on release along with the MButton Up hotkey. [As the docs say](https://www.autohotkey.com/docs/v2/Hotkeys.htm#combo), "If there is both a key-down hotkey and a [key-up](https://www.autohotkey.com/docs/v2/Hotkeys.htm#keyup) hotkey, both hotkeys are fired at once."
+
 To make creating hotkeys for X2+M, X2+L, and X2+R that fire on release easier less prone to error, I've made every X2 hotkey file include these fixes.
 
 ## Why fix-x1-shortcuts.ahk is needed
