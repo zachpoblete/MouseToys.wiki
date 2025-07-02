@@ -51,6 +51,8 @@ To make creating hotkeys for X2+M, X2+L, and X2+R that fire on release easier le
 
 ## Why fix-x1-shortcuts.ahk is needed
 
+### Edit: This section isn't relevant anymore because I no longer have the `XButton1 & WheelDown` and `XButton1 & WheelUp` hotkeys. See [commit that changes this]. But I'll leave it here for now since it's still part of the code (for now).
+
 These are the contents of fix-x1-shortcuts.ahk:
 
 ```AHK
