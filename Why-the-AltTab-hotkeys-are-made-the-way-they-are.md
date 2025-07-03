@@ -1,16 +1,4 @@
-The accelerated scroll hotkeys look like this:
-
-```AHK
-#HotIf not (GetKeyState("XButton1", "P") or GetKeyState("XButton2", "P"))
-WheelUp::
-WheelDown::
-{
-    AcceleratedScroll()
-}
-#HotIf
-```
-
-To understand why the #HotIf is needed, we have to look at some other hotkeys. These were originally the AltTab hotkeys:
+These were originally the AltTab hotkeys:
 
 ```AHK
 XButton1 & WheelDown:: AltTab
@@ -91,7 +79,7 @@ But this doesn't work right now for our mouse hotkeys because [the AltTab comman
 
 To fix this, we can make our own AltTab functions.
 
-I have two solutions. I'll discuss why I have two after.
+I have two solutions. I'll discuss why I have two after presenting the solutions.
 
 Solution #1:
 
@@ -152,4 +140,63 @@ CycleWindowsOrderUsed(prefixKey, tab) {
 
 The first solution is shorter but doesn't work if you want to make the AltTab hotkey a 3-button combination due to needing to use `&` in the hotkey to make a custom combination. ["Unlike a normal hotkey, custom combinations act as though they have the wildcard (*) modifier by default."](https://www.autohotkey.com/docs/v2/Hotkeys.htm#combo)
 
-The second solution uses `*Wheel` instead of `Wheel`. The benefit of this is that the hotkey can easily be made into a 3-button combination. It also doesn't require the extra `!Wheel` hotkeys; I don't know how to name the functions used by the four hotkeys in solution #1, but you can see that I was able to name the functions in solution #2. The downside of solution #2 is that it affects the Accelerated Scroll hotkeys as you'll see later. This makes it an even longer solution than I've shown.
+The second solution uses `*Wheel` instead of `Wheel`. The benefit of this is that the hotkey can easily be made into a 3-button combination. It also doesn't require the extra `!Wheel` hotkeys; I don't know how to name the functions used by the four hotkeys in Solution #1, but you can see that I was able to name the functions in Solution #2. The downside of solution #2 is that it affects the Accelerated Scroll hotkeys as you'll see. This makes it an even longer solution than I've shown.
+
+These are the Accelerated Scroll hotkeys:
+
+```AHK
+WheelUp::
+WheelDown::
+{
+    AcceleratedScroll()
+}
+```
+
+If we were to use Solution #2, when pressing X1+Wheel, Accelerated Scroll would actually activate. This is because `*Wheel` and `Wheel` are not [variants](https://www.autohotkey.com/docs/v2/lib/_HotIf.htm#variant) of each other but different hotkeys. If either `*Wheel` or `Wheel` were the only hotkeys in a script, then they could be activated using X1+Wheel. But when both `*Wheel` and `Wheel` are present and X1+Wheel is pressed, it seems AHK gives precedence to `Wheel`.
+
+To fix this, you need to put the Accelerated Scroll hotkeys under a #HotIf:
+
+```AHK
+#HotIf not GetKeyState("XButton1", "P")
+WheelUp::
+WheelDown::
+{
+    AcceleratedScroll()
+}
+#HotIf
+```
+
+And then, another issue appears if you have the code above with an X2 shortcut:
+
+```AHK
+#HotIf not GetKeyState("XButton1", "P")
+WheelUp::
+WheelDown::
+{
+    AcceleratedScroll()
+}
+
+#HotIf GetKeyState("XButton2", "P")
+WheelUp::
+WheelDown::
+{
+    ToolTip(thisHotkey)
+}
+
+```
+
+Both #HotIf conditions can be true at the same time. To fix this, we edit the #HotIf of the Accelerated Scroll hotkeys:
+
+```AHK
+#HotIf not (GetKeyState("XButton1", "P") or GetKeyState("XButton2", "P"))
+WheelUp::
+WheelDown::
+{
+    AcceleratedScroll()
+}
+#HotIf
+```
+
+What's worse is that because I toggle the Accelerated Scroll hotkeys using Hotkey(), there needs to be a corresponding HotIf() before using Hotkey() on the Accelerated Scroll hotkeys.
+
+I prefer hotkeys not affecting hotkeys, so I currently use Solution #1. I've documented Solution #2 so that I know why I don't use it.
